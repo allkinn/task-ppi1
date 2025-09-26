@@ -1,0 +1,217 @@
+/* styles.css
+   Tema: Konstelasi (dark, starfield, animated constellations)
+   Ganti variabel untuk warna/prioritas
+*/
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--bg-2); /* fallback solid */
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+}
+
+:root{
+  --bg-1: #040714;
+  --bg-2: #07102a;
+  --accent: #9be2ff;
+  --muted: #9aa7b2;
+  --card-bg: rgba(10,16,30,0.6);
+  --glass: rgba(255,255,255,0.03);
+  --glass-2: rgba(255,255,255,0.02);
+  --radius: 14px;
+  --max-width: 1100px;
+  --fw-heading: 800;
+  --fw-body: 400;
+  font-family: "Poppins", sans-serif; /* ganti ke Poppins */
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Orbitron", sans-serif;
+}
+
+/* Base */
+* { box-sizing: border-box; }
+html,body { height:100%; margin:0; background: linear-gradient(180deg,var(--bg-1),var(--bg-2)); }
+.page { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:48px 24px; }
+
+/* Sky (star layers + shooting star saja) */
+.sky{
+  position: fixed;
+  width: 100vh;
+  height: 100%;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.stars {
+  position: absolute;
+  inset: 0;
+  background-size: 100%;
+  opacity: 0.8;
+  transform: translateZ(0);
+}
+.layer1 {
+  background-image:
+    radial-gradient(circle at 10% 20%, #fff 1px, transparent 1px),
+    radial-gradient(circle at 40% 80%, #fff 1px, transparent 1px),
+    radial-gradient(circle at 70% 30%, #fff 1px, transparent 1px);
+  opacity: 0.28;
+  animation: drift 120s linear infinite;
+}
+.layer2 {
+  background-image:
+    radial-gradient(circle at 20% 40%, #fff 1px, transparent 1px),
+    radial-gradient(circle at 80% 80%, #fff 1px, transparent 1px),
+    radial-gradient(circle at 55% 10%, #fff 1px, transparent 1px);
+  opacity: 0.22;
+  animation: drift 200s linear infinite;
+  mix-blend-mode: screen;
+}
+.layer3 {
+  background-image:
+    radial-gradient(circle at 30% 60%, #fff 1px, transparent 1px),
+    radial-gradient(circle at 60% 30%, #fff 1px, transparent 1px),
+    radial-gradient(circle at 90% 50%, #fff 1px, transparent 1px);
+  opacity: 0.16;
+  animation: drift 300s linear infinite;
+}
+@keyframes drift {
+  from { transform: translateY(0) translateX(0) scale(1); }
+  to   { transform: translateY(-200px) translateX(200px) scale(1); }
+}
+
+/* shooting star */
+
+/* main card (tetap sama dengan sebelumnya) */
+.card{
+  position: relative;
+  z-index: 2;
+  width: min(var(--max-width), 100%);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border-radius: var(--radius);
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 28px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+  backdrop-filter: blur(8px) saturate(120%);
+  border: 1px solid rgba(155,226,255,0.04);
+}
+
+/* profile column */
+.profile{
+  padding: 12px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  align-items:center;
+  text-align:center;
+}
+.avatar{
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  overflow:hidden;
+  border: 3px solid rgba(155,226,255,0.12);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow: 0 8px 30px rgba(10,20,40,0.6), 0 0 30px rgba(155,226,255,0.03) inset;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+}
+.avatar img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+/* name & role */
+.name{
+  margin:0;
+  font-size:1.6rem;
+  font-weight:var(--fw-heading);
+  letter-spacing:.3px;
+  color: #e6f9ff;
+}
+.role{
+  margin:0;
+  font-weight:600;
+  color:var(--muted);
+  font-size:.95rem;
+}
+
+/* contact */
+.contact{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top:6px;
+  align-items:flex-start;
+}
+.contact a{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  text-decoration:none;
+  color:var(--muted);
+  font-size:.92rem;
+  padding:6px 8px;
+  border-radius:8px;
+  transition: background .2s ease, color .15s ease, transform .12s;
+}
+.contact a:hover{ background: var(--glass-2); color: #dff6ff; transform: translateX(6px); }
+.icon{ width:18px; height:18px; opacity:0.9; fill: currentColor; }
+
+/* skills */
+.skills{ width:100%; text-align:left; }
+.skills h3{ margin:0 0 6px 0; color:var(--muted); font-size:.95rem; }
+.skills ul{ margin:0; padding-left:18px; color:#cfeeff; font-size:.95rem; }
+
+/* details column */
+.details{ padding:6px 4px; color:#dceefc; }
+.summary h2{ margin:0 0 8px 0; font-size:1.05rem; font-weight:700; color:#e9fbff; }
+.summary p{ margin:0 0 18px 0; color:var(--muted); line-height:1.45; }
+
+/* content blocks */
+.blocks{ display:flex; flex-direction:column; gap:18px; }
+.block{ background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00)); padding:14px; border-radius:10px; border:1px solid rgba(255,255,255,0.02); }
+.block h3{ margin:0 0 8px 0; color:#e6fbff; font-size:1rem; }
+.job h4{ margin:0; font-size:.98rem; }
+.muted{ font-size:.86rem; color:var(--muted); display:block; margin-bottom:8px; }
+.job ul{ margin:6px 0 0 18px; color:var(--muted); }
+
+/* CTA */
+.cta{ margin-top:18px; display:flex; gap:12px; }
+.btn{
+  display:inline-block; padding:10px 14px; text-decoration:none; border-radius:10px;
+  background: linear-gradient(90deg,var(--accent), rgba(155,226,255,0.6));
+  color:#022; font-weight:700;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+  transition: transform .14s ease, box-shadow .14s ease;
+}
+.btn:hover{ transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.6); }
+.btn.ghost{ background: transparent; color: var(--muted); border: 1px solid rgba(255,255,255,0.03); }
+
+/* responsive */
+@media (max-width: 880px){
+  .card{ grid-template-columns: 1fr; padding:18px; gap:18px; }
+  .profile{ flex-direction:row; gap:14px; align-items:center; text-align:left; padding:6px 6px; }
+  .avatar{ width:96px; height:96px; }
+  .name{ font-size:1.1rem; }
+}
+
+/* Print friendly: minimal background for PDF */
+@media print {
+  .sky, .shooting-star, .constellations { display:none; }
+  body { background:white; color:black; }
+  .card{ background: white; border: none; box-shadow: none; }
+}
